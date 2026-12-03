@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EBK Tweaking Software</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050506;--ink:#f1eff7;--mute:#8e8c9c;--dim:#5d5b6a;--line:rgba(255,255,255,.07);--acc:#b7a7ff;--acc2:#7f6ff0;--gold:#d9c28f;--good:#4ade9c;--warn:#fbab5e;--bad:#f4577a;
+--sans:"Manrope","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--serif:"Cormorant Garamond","Palatino Linotype",Georgia,serif}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:radial-gradient(1100px 600px at 80% -10%,#1a1530,transparent 60%),radial-gradient(800px 500px at 0% 110%,#12101f,transparent 60%),#050506;color:var(--ink);font-family:var(--sans);font-weight:400;-webkit-font-smoothing:antialiased}
+.win{height:100vh;display:flex;flex-direction:column}
+.body{flex:1;min-height:0;display:flex}
+aside{width:224px;flex:none;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.01));border-right:1px solid var(--line);min-height:0}
+.brand{padding:26px 24px 18px}
+.brand b{display:block;font:500 34px/1 var(--serif);letter-spacing:.22em;background:linear-gradient(180deg,#fff,#a9a6bd);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.brand i{display:block;height:1px;margin:12px 0 9px;background:linear-gradient(90deg,var(--gold),transparent)}
+.brand span{font-size:9.5px;letter-spacing:.36em;color:var(--mute);text-transform:uppercase}
+nav{flex:1;min-height:0;overflow-y:auto;padding:8px 12px;display:flex;flex-direction:column;gap:3px}
+nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;font-size:13.5px;letter-spacing:.01em;color:var(--mute);transition:background .25s,color .25s,transform .25s;position:relative}
+nav button svg{width:18px;height:18px;flex:none;opacity:.8;transition:color .25s,opacity .25s}
+nav button:hover{background:rgba(255,255,255,.045);color:var(--ink);transform:translateX(3px)}
+nav button[aria-current="page"]{background:linear-gradient(90deg,rgba(183,167,255,.14),rgba(183,167,255,.02));color:var(--ink);font-weight:600}
+nav button[aria-current="page"] svg{color:var(--acc);opacity:1}
+nav button[aria-current="page"]::before{content:"";position:absolute;left:-12px;top:20%;bottom:20%;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(var(--acc),var(--acc2));box-shadow:0 0 14px var(--acc2)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+aside small{padding:14px 24px 18px;color:var(--dim);font-size:11px;line-height:1.5}
+main{flex:1;min-width:0;min-height:0;overflow-y:auto;padding:34px 40px 40px}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:10px;border:3px solid transparent;background-clip:padding-box}::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.2);background-clip:padding-box;border:3px solid transparent}::-webkit-scrollbar-track{background:transparent}
+main>*{animation:fin .6s cubic-bezier(.2,.7,.2,1) both}main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s}
+@keyframes fin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font:500 42px/1.05 var(--serif);letter-spacing:-.005em;margin:0 0 8px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 28px;max-width:60ch;line-height:1.55}
+h2{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:34px 0 14px;display:flex;align-items:center;gap:14px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(217,194,143,.35),transparent)}
+.gauges{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.g{position:relative;display:flex;align-items:center;gap:22px;padding:22px 24px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.05),rgba(255,255,255,.012));overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s}
+.g::before{content:"";position:absolute;inset:0;background:radial-gradient(260px 120px at 0% 0%,var(--c,transparent),transparent);opacity:.1;transition:opacity .6s;pointer-events:none}
+.g:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.14);box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.rw{position:relative;width:92px;height:92px;flex:none}
+.rw svg.ring{width:100%;height:100%}
+.rt{fill:none;stroke:rgba(255,255,255,.07);stroke-width:4}
+.rv{fill:none;stroke-width:4;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1s cubic-bezier(.2,.7,.2,1),stroke .6s}
+.rw .ic{position:absolute;inset:0;display:grid;place-items:center;color:var(--c,var(--mute));transition:color .6s}
+.rw .ic svg{width:30px;height:30px}
+.gt{min-width:0}
+.l{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.n{font-size:40px;font-weight:300;letter-spacing:-.02em;line-height:1.15;margin:4px 0 2px;font-variant-numeric:tabular-nums;transition:color .6s}
+.s{font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat{display:inline-flex;align-items:center;gap:9px;margin-top:16px;font-size:12px;color:var(--mute)}
+.stat i{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 10px var(--good);animation:pulse 2.4s ease-in-out infinite}
+.stat.bad i{background:var(--warn);box-shadow:0 0 10px var(--warn);animation:none}
+@keyframes pulse{50%{opacity:.35}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.04),rgba(255,255,255,.01));cursor:pointer;animation:fin .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*22ms);transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,background .3s,box-shadow .3s}
+.card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.15);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.card.on{border-color:rgba(183,167,255,.4);background:linear-gradient(145deg,rgba(183,167,255,.13),rgba(127,111,240,.03));box-shadow:0 0 0 1px rgba(183,167,255,.08),0 10px 30px rgba(127,111,240,.12)}
+.card.st{cursor:default}.card.st:hover{transform:none;box-shadow:none}
+.ct{display:flex;justify-content:space-between;align-items:center;min-height:24px;margin-bottom:6px}
+.card b{font-size:14.5px;font-weight:600;letter-spacing:.005em;line-height:1.35}
+.card p{margin:0;font-size:12.5px;line-height:1.55;color:var(--mute)}
+.card code{font:11px/1.4 Consolas,monospace;color:var(--acc);opacity:.85;word-break:break-all;margin-top:2px}
+.tag{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;border-radius:20px;padding:4px 10px;white-space:nowrap;background:rgba(255,255,255,.06);color:var(--mute)}
+.tag.good{color:var(--good);background:rgba(74,222,156,.1)}.tag.warn{color:var(--warn);background:rgba(251,171,94,.1)}.tag.bad{color:var(--bad);background:rgba(244,87,122,.1)}
+.sw{all:unset;cursor:pointer;width:44px;height:24px;border-radius:12px;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);position:relative;flex:none;transition:background .3s,box-shadow .3s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#cfcddb;box-shadow:0 2px 6px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.3,1.5,.5,1),background .3s}
+.sw[aria-checked="true"]{background:linear-gradient(135deg,#a595ff,#6f5fe0);box-shadow:0 0 18px rgba(127,111,240,.55)}
+.sw[aria-checked="true"]::after{transform:translateX(20px);background:#fff}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 28px;background:rgba(0,0,0,.35);border-top:1px solid var(--line);font-size:12.5px;color:var(--mute);letter-spacing:.02em}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{all:unset;cursor:pointer;padding:9px 18px;border:1px solid rgba(255,255,255,.12);border-radius:10px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--ink);transition:transform .25s,background .25s,box-shadow .25s,border-color .25s}
+.btn:hover:not([disabled]){background:rgba(255,255,255,.06);transform:translateY(-2px);border-color:rgba(255,255,255,.25)}
+.btn:active:not([disabled]){transform:none}
+.pri{background:linear-gradient(135deg,#b7a7ff,#7f6ff0);color:#0b0818;border-color:transparent}
+.pri:hover:not([disabled]){background:linear-gradient(135deg,#c3b6ff,#8a7bf5);box-shadow:0 8px 26px rgba(139,124,246,.45)}
+.btn[disabled]{opacity:.35;cursor:default}
+.big{font-size:46px;font-weight:300;letter-spacing:-.02em}
+.prog{height:6px;background:rgba(255,255,255,.07);border-radius:6px;overflow:hidden;margin:14px 0}.prog i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#4ade9c,#8ef0c4);transition:width .2s}
+.acts.m{margin:26px 0 0}
+#intro{position:fixed;inset:0;z-index:99;background:#030304;transition:opacity .9s ease;cursor:pointer}#intro canvas{width:100%;height:100%;display:block}#skipt{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;font-size:12px;color:#6b6b78}
+#intro{transition:opacity .9s ease,transform 1s ease}#intro.out{opacity:0;transform:scale(1.03);pointer-events:none}#skipb{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));right:18px;cursor:pointer;padding:8px 14px;border:1px solid rgba(255,255,255,.14);border-radius:8px;background:rgba(255,255,255,.05);color:#cfcfda;font:13px var(--sans);backdrop-filter:blur(6px);transition:background .2s,color .2s,transform .2s}#skipb:hover{background:rgba(255,255,255,.1);color:#fff;transform:translateY(-1px)}#skipb kbd{margin-left:8px;padding:1px 6px;border:1px solid rgba(255,255,255,.2);border-radius:4px;font:11px var(--sans);color:#9a9aa8}
+#intro{display:flex;align-items:center;justify-content:center;background:#000}
+#intro .glow{position:absolute;width:min(70vw,640px);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(130,110,230,.22),rgba(130,110,230,0));filter:blur(30px);opacity:0;animation:glow 3.6s ease .1s forwards}
+@keyframes glow{0%{opacity:0;transform:scale(.8)}40%{opacity:1}100%{opacity:.7;transform:scale(1.15)}}
+#intro .mk{position:relative;text-align:center}
+#intro .wm{font:600 clamp(56px,11vw,104px)/1 var(--serif);letter-spacing:.16em;padding-left:.16em;background:linear-gradient(180deg,#fff 20%,#9d9daf);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;opacity:0;animation:wm 1.9s cubic-bezier(.16,1,.3,1) .5s forwards}
+@keyframes wm{from{opacity:0;filter:blur(14px);letter-spacing:.5em;padding-left:.5em;transform:translateY(8px)}to{opacity:1;filter:blur(0);letter-spacing:.16em;padding-left:.16em;transform:none}}
+#intro .ln{height:1px;width:0;margin:22px auto 0;background:linear-gradient(90deg,transparent,rgba(190,175,255,.9),transparent);animation:ln 1.4s cubic-bezier(.16,1,.3,1) 1.5s forwards}
+@keyframes ln{to{width:min(60vw,220px)}}
+#intro .sb{margin-top:18px;font:400 15px var(--sans);letter-spacing:.32em;padding-left:.32em;color:#9b9bab;opacity:0;animation:sb 1.2s ease 1.9s forwards}
+@keyframes sb{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:760px){.body{flex-direction:column}aside{width:auto;flex-direction:row;align-items:center;border-right:0;border-bottom:1px solid var(--line)}.brand{display:none}nav{flex-direction:row;overflow-x:auto;overflow-y:hidden}nav button{white-space:nowrap}aside small{display:none}.gauges{grid-template-columns:1fr}main{padding:22px 18px}}
+</style></head><body><div id="intro"><div class="glow"></div><div class="mk"><div class="wm">EBK</div><div class="ln"></div><div class="sb">Tweaking Software</div></div><button id="skipb" type="button">Skip <kbd>Space</kbd></button><div id="skipt">Press Space or click anywhere to skip</div></div>
+<div class="win">
+<div class="body"><aside><div class="brand"><b>EBK</b><i></i><span>Tweaking Software</span></div><nav id="nav" aria-label="Sections"></nav><small>Layout preview. Nothing changes on your PC yet.</small></aside><main id="main"></main></div>
+<div class="foot"><span id="count">No changes pending</span><div class="acts"><button class="btn" id="rp">Create restore point</button><button class="btn pri" id="apply" disabled>Apply changes</button></div></div>
+</div>
+<script>
+
+var I={overview:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+perf:'<path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z"/>',
+reg:'<ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/>',
+cpu:'<rect x="6.5" y="6.5" width="11" height="11" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21"/>',
+input:'<rect x="6.5" y="3" width="11" height="18" rx="5.5"/><path d="M12 3v6M6.5 9h11"/>',
+priv:'<path d="M12 3 4.5 6v5.5c0 4.5 3.2 7.8 7.5 9.5 4.3-1.7 7.5-5 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.2 10"/>',
+start:'<path d="M12 3v8.5"/><path d="M7 6.4a7.5 7.5 0 1 0 10 0"/>',
+net:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.4 3.7 5.2 3.7 8.5s-1.2 6.1-3.7 8.5C9.5 18.1 8.3 15.3 8.3 12S9.5 5.9 12 3.5z"/>',
+clean:'<path d="M12 3.5 13.8 9l5.7 1.8-5.7 1.8L12 18.2l-1.8-5.6L4.5 10.8 10.2 9z"/><path d="M18.5 3.5v3M17 5h3"/>',
+therm:'<path d="M10 14.2V5.5a2 2 0 0 1 4 0v8.7a4 4 0 1 1-4 0z"/><path d="M12 9v6.5"/>',
+gpu:'<rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="9.5" cy="12" r="3"/><circle cx="9.5" cy="12" r=".8"/><path d="M15 10h3.5M15 12.5h3.5M5.5 17.5v2M9 17.5v2"/>',
+mem:'<rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6 11v2M10 11v2M14 11v2M18 11v2M6 16v2.5M10 16v2.5M14 16v2.5M18 16v2.5"/>',
+disk:'<path d="M4 14.5 6.5 6.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L20 14.5"/><rect x="4" y="14.5" width="16" height="5" rx="1.8"/><path d="M16.5 17h.01"/>'};
+function ic(n){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+I[n]+'</svg>'}
+var PI={"Overview":"overview","Performance":"perf","Registry":"reg","CPU and Boot":"cpu","Input latency":"input","Privacy":"priv","Startup apps":"start","Network":"net","Temp cleaner":"clean"};
+var pages=["Overview","Performance","Registry","CPU and Boot","Input latency","Privacy","Startup apps","Network","Temp cleaner"];
+var T={"Input latency":[["Turn off mouse acceleration","MouseSpeed, MouseThreshold1 and MouseThreshold2 set to 0 for 1:1 movement",0,"Mouse","good"],["Flat pointer curve","SmoothMouseXCurve and SmoothMouseYCurve set to a linear table",0,"Mouse","warn"],["Turn off Enhance pointer precision","Same as unticking it in Mouse settings",0,"Mouse","good"],["Bigger mouse input queue","MouseDataQueueSize set to 0x14 (20)",0,"Mouse","warn"],["Turn off pointer trails and shadow","Fewer effects drawn on every move",1,"Mouse","good"],["Fastest key repeat rate","KeyboardSpeed set to 31",0,"Keyboard","good"],["Shortest key repeat delay","KeyboardDelay set to 0",0,"Keyboard","good"],["Bigger keyboard input queue","KeyboardDataQueueSize set to 0x64 (100)",0,"Keyboard","warn"],["Turn off Sticky Keys popup","StickyKeys Flags set to 506",0,"Keyboard","good"],["Turn off Filter Keys popup","FilterKeys Flags set to 122",0,"Keyboard","good"],["Turn off USB selective suspend","Stops Windows from sleeping your USB mouse and keyboard",0,"USB","good"],["Keep HID devices awake","EnhancedPowerManagementEnabled set to 0x0 on input devices",0,"USB","warn"],["Turn off Bluetooth power saving","Keeps wireless mice and keyboards from dozing off",0,"Bluetooth","good"],["High priority for the input handler","csrss.exe CpuPriorityClass set to 0x3",0,"Priority","warn"],["Turn off fullscreen optimizations","Lets games take direct control of the display",0,"Gaming","good"],["Request 0.5 ms timer resolution","GlobalTimerResolutionRequests set to 0x1",0,"Timer","warn"],["Turn off CPU idle states","Lowest input delay, but more heat and power use",0,"CPU","bad"]],"CPU and Boot":[["Limit logical processors (Hyper-Threading)","Fully turning off Hyper-Threading is a BIOS setting. EBK can cap logical processors with numproc.",0,"Hyper-Threading","warn"],["Use all CPU cores at boot","bcdedit numproc set to your core count",0,"Boot","good"],["Turn off core parking","CPMinCores set to 0x64 so no cores sleep",0,"CPU","good"],["Max processor state 100%","PROCTHROTTLEMAX set to 0x64",1,"CPU","good"],["Turn off power throttling","PowerThrottlingOff set to 0x1",0,"CPU","good"],["Turn off dynamic tick","bcdedit disabledynamictick yes",0,"Timer","warn"],["Don't use platform clock","bcdedit useplatformclock false",0,"Timer","good"],["Set boot menu timeout to 3 seconds","bcdedit timeout 3",0,"Boot","good"],["Skip boot animation","bcdedit bootux disabled",0,"Boot","good"],["Turn off hibernation","powercfg /h off frees space equal to your RAM",0,"Boot","warn"],["Turn off memory compression","Disable-MMAgent -MemoryCompression",0,"Memory","warn"],["Turn off Spectre and Meltdown patches","FeatureSettingsOverride set to 0x3. Faster, but less secure.",0,"Security","bad"]],
+Performance:[["High performance power plan","Stops your CPU from slowing down to save power.",0,"Power","good"],["Turn off animations","Windows feels snappier, especially on older PCs.",1,"Visuals","good"],["Turn off transparency effects","Frees up GPU resources.",0,"Visuals","good"],["Enable Game Mode","Prioritizes games over background tasks.",1,"Gaming","good"],["Turn off Xbox Game Bar","Removes an overlay that runs in the background.",0,"Gaming","good"],["Use fast startup","Boots quicker by saving a hibernation file.",1,"Boot","warn"],["Disable SysMain (Superfetch)","Can cut disk use, but may slow app launches on HDDs.",0,"Services","warn"]],
+Registry:[["Prioritize foreground apps","Win32PrioritySeparation set to 0x26",0,"HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl","good"],["Max system responsiveness","SystemResponsiveness set to 0x0",0,"HKLM\\...\\Multimedia\\SystemProfile","good"],["Instant TCP acknowledgments","TcpAckFrequency set to 0x1",0,"HKLM\\...\\Tcpip\\Parameters\\Interfaces","warn"],["Turn off TCP delay","TCPNoDelay set to 0x1",0,"HKLM\\...\\Tcpip\\Parameters\\Interfaces","warn"],["Close hung apps faster","HungAppTimeout set to 0x1388 (5 seconds)",0,"HKCU\\Control Panel\\Desktop","good"],["End unresponsive tasks automatically","AutoEndTasks set to 0x1",0,"HKCU\\Control Panel\\Desktop","good"],["Shorter app kill timeout","WaitToKillAppTimeout set to 0x1388",0,"HKCU\\Control Panel\\Desktop","good"],["Faster hover previews","MouseHoverTime set to 0xA (10 ms)",0,"HKCU\\Control Panel\\Mouse","good"],["Faster taskbar previews","ExtendedUIHoverTime set to 0x1",0,"HKCU\\...\\Explorer\\Advanced","good"],["Turn off Game DVR","AppCaptureEnabled set to 0x0",1,"HKCU\\...\\GameDVR","good"],["Turn off lock screen","NoLockScreen set to 0x1",0,"HKLM\\...\\Policies\\Microsoft\\Windows\\Personalization","good"],["Turn off Cortana","AllowCortana set to 0x0",0,"HKLM\\...\\Windows Search","good"],["Keep kernel in RAM","DisablePagingExecutive set to 0x1",0,"HKLM\\...\\Memory Management","warn"],["Large system cache","LargeSystemCache set to 0x1",0,"HKLM\\...\\Memory Management","warn"],["Turn off Memory Integrity (HVCI)","Enabled set to 0x0. Lowers security for more FPS.",0,"HKLM\\...\\DeviceGuard\\...\\HypervisorEnforcedCodeIntegrity","bad"],["Turn off Windows Defender","DisableAntiSpyware set to 0x1",0,"HKLM\\...\\Policies\\Microsoft\\Windows Defender","bad"],["Faster menu response","MenuShowDelay set to 0",0,"HKCU\\Control Panel\\Desktop","good"],["Faster shutdown","WaitToKillServiceTimeout set to 2000",0,"HKLM\\SYSTEM\\CurrentControlSet\\Control","good"],["Show file extensions","HideFileExt set to 0",1,"HKCU\\...\\Explorer\\Advanced","good"],["Turn off Aero Shake","DisallowShaking set to 1",0,"HKCU\\...\\Explorer\\Advanced","good"],["Turn off network throttling","NetworkThrottlingIndex set to ffffffff",0,"HKLM\\...\\Multimedia\\SystemProfile","warn"],["Max GPU priority for games","GPU Priority set to 8",0,"HKLM\\...\\Tasks\\Games","warn"],["Turn off Windows Error Reporting","Disabled set to 1",0,"HKLM\\...\\Windows Error Reporting","bad"]],
+Privacy:[["Stop sending diagnostic data","Limits what Windows reports to Microsoft.",0,"Telemetry","good"],["Turn off advertising ID","Apps can't use your ad profile.",1,"Ads","good"],["Turn off activity history","Stops tracking apps and files you open.",0,"Tracking","good"],["Turn off location tracking","Apps can't read your location.",0,"Location","good"],["Turn off Bing in Start search","Search stays on your PC.",0,"Search","good"]],
+Network:[["Flush DNS cache on apply","Clears stale lookups.",0,"DNS","good"],["Turn off Nagle's algorithm","Lowers latency in online games.",0,"Latency","warn"],["Use Cloudflare DNS (1.1.1.1)","Often faster than your ISP's DNS.",0,"DNS","good"],["Turn off Windows Update delivery sharing","Stops uploading updates to other PCs.",1,"Bandwidth","good"]]};
+var SU=[["Discord","Chat app",1,"High"],["Steam Client","Game launcher",1,"High"],["Spotify","Music",1,"Medium"],["OneDrive","Cloud sync",1,"Medium"],["Microsoft Teams","Meetings",0,"High"],["Adobe Updater","Updates",1,"Low"],["Realtek Audio","Sound driver",1,"Low"]];
+var TC=[["Windows temp files","C:\\Windows\\Temp",1.4],["User temp files","%TEMP%",2.1],["Browser cache","Chrome, Edge, Firefox",3.8],["Windows Update leftovers","SoftwareDistribution",1.9],["Thumbnail cache","Explorer previews",0.3],["Recycle Bin","All drives",0.9],["Crash dumps","Memory.dmp, minidumps",0.6]];
+
+var TS=TC.map(function(){return 1});
+var S={cpu_temp:null,gpu_temp:null,ram_pct:0,ram_used:0,ram_total:0,disk_pct:0,disk_free:0,disk_used:0,disk_total:0,disk_name:"C:",sensor_err:"Starting sensors...",cpu_name:"",gpu_name:""},loaded=false;
+var cur="Overview",nav=document.getElementById("nav"),main=document.getElementById("main"),snap={};
+function snapshot(){var o={};Object.keys(T).forEach(function(k){T[k].forEach(function(t,i){o[k+i]=t[2]})});SU.forEach(function(s,i){o["SU"+i]=s[2]});return o}
+function tcol(t){return t<62?"#4ade9c":t<82?"#fbab5e":"#f4577a"}
+function pcol(p){return p<70?"#4ade9c":p<88?"#fbab5e":"#f4577a"}
+function gb(v){return v>=1000?(v/1000).toFixed(2)+" TB":v.toFixed(v>=100?0:1)+" GB"}
+function gauge(id,icon,label){return'<div class="g" id="g-'+id+'"><div class="rw"><svg class="ring" viewBox="0 0 100 100"><circle class="rt" cx="50" cy="50" r="42"/><circle class="rv" id="r-'+id+'" cx="50" cy="50" r="42" pathLength="100"/></svg><div class="ic">'+ic(icon)+'</div></div><div class="gt"><div class="l">'+label+'</div><div class="n" id="n-'+id+'">&mdash;</div><div class="s" id="s-'+id+'"></div></div></div>'}
+function setG(id,pct,color,num,sub){var g=document.getElementById("g-"+id);if(!g)return;var r=document.getElementById("r-"+id),n=document.getElementById("n-"+id);r.style.strokeDashoffset=100-Math.max(0,Math.min(100,pct));r.style.stroke=color;r.style.filter="drop-shadow(0 0 5px "+color+"99)";g.style.setProperty("--c",color);n.textContent=num;n.style.color=color==="#8e8c9c"?"":color;document.getElementById("s-"+id).textContent=sub}
+function paint(){if(!document.getElementById("g-cpu"))return;
+var ct=S.cpu_temp,gt=S.gpu_temp,none="#8e8c9c";
+setG("cpu",ct==null?0:ct,ct==null?none:tcol(ct),ct==null?"\u2014":Math.round(ct)+"\u00B0C",ct==null?"No reading":(S.cpu_name||"Processor"));
+setG("gpu",gt==null?0:gt,gt==null?none:tcol(gt),gt==null?"\u2014":Math.round(gt)+"\u00B0C",gt==null?"No reading":(S.gpu_name||"Graphics"));
+setG("ram",S.ram_pct,pcol(S.ram_pct),gb(S.ram_used),"of "+gb(S.ram_total)+" \u00B7 "+Math.round(S.ram_pct)+"% in use");
+setG("disk",S.disk_pct,pcol(S.disk_pct),gb(S.disk_free),S.disk_name+" \u00B7 "+gb(S.disk_used)+" used of "+gb(S.disk_total));
+var st=document.getElementById("sstat");if(st){var bad=!!S.sensor_err&&ct==null&&gt==null;st.className="stat"+(bad?" bad":"");st.lastChild.textContent=bad?("Temperature sensors unavailable: "+S.sensor_err):(loaded?"Live from your hardware":"Preview data (open in the EBK app for real readings)")}}
+function card(t,i,k){var on=t[2],lab=k=="Registry"?(t[4]=="good"?"Safe":t[4]=="warn"?"Caution":"Risky"):t[3];
+return'<div class="card'+(on?' on':'')+'" style="--i:'+Math.min(i,24)+'"><div class="ct"><span class="tag '+t[4]+'">'+lab+'</span><button class="sw" role="switch" data-k="'+k+'" data-i="'+i+'" aria-checked="'+(on?"true":"false")+'" aria-label="'+t[0]+'"></button></div><b>'+t[0]+'</b><p>'+t[1]+'</p>'+(k=="Registry"?'<code>'+t[3]+'</code>':'')+'</div>'}
+function stat(t,d,tag,cls,i){return'<div class="card st" style="--i:'+i+'"><div class="ct"><span class="tag '+cls+'">'+tag+'</span></div><b>'+t+'</b><p>'+d+'</p></div>'}
+function render(p){cur=p;
+nav.innerHTML=pages.map(function(x){return'<button data-p="'+x+'"'+(x==p?' aria-current="page"':'')+'>'+ic(PI[x])+'<span>'+x+'</span></button>'}).join("");
+var h="",desc={"Input latency":"Cut mouse, keyboard and USB delay for snappier input.","CPU and Boot":"Processor, timer and boot settings. Most need a restart.",Performance:"Make Windows respond faster.",Registry:"Edits to the Windows registry. Create a restore point first.",Privacy:"Control what Windows and apps collect.",Network:"Cut lag and speed up connections."};
+if(p=="Overview"){h='<h1>Overview</h1><p class="sub">Your machine at a glance. Green is healthy, amber deserves a look, red needs attention.</p><div class="gauges">'+gauge("cpu","therm","CPU temperature")+gauge("gpu","gpu","GPU temperature")+gauge("ram","mem","Memory used")+gauge("disk","disk","Storage free")+'</div><div class="stat" id="sstat"><i></i><span></span></div><h2>Health check</h2><div class="cards">'+stat("Temp files","8.2 GB can be removed","Needs cleaning","bad",0)+stat("Startup apps","6 apps launch when Windows starts","Could be better","warn",1)+stat("Power plan","Balanced","Not optimal","warn",2)+stat("Last restore point","Today, 9:41 AM","Protected","good",3)+'</div>'}
+else if(T[p]){h='<h1>'+p+'</h1><p class="sub">'+desc[p]+'</p><div class="cards">'+T[p].map(function(t,i){return card(t,i,p)}).join("")+'</div>'}
+else if(p=="Startup apps"){h='<h1>Startup apps</h1><p class="sub">Turn off apps you don\'t need at boot. Impact shows how much they slow startup.</p><div class="cards">'+SU.map(function(s,i){return card([s[0],s[1],s[2],s[3]+" impact",({High:"bad",Medium:"warn",Low:"good"})[s[3]]],i,"SU")}).join("")+'</div>'}
+else{h='<h1>Temp cleaner</h1><p class="sub">Pick what to delete. Files in use are skipped.</p><div class="big" id="tot"></div><div class="prog"><i id="pb"></i></div><div id="status" class="sub" style="margin-bottom:22px">Ready to clean.</div><div class="cards">'+TC.map(function(c,i){var tg=c[2]>2?"bad":c[2]>1?"warn":"good";return'<div class="card'+(TS[i]?' on':'')+'" style="--i:'+i+'"><div class="ct"><span class="tag '+tg+'">'+c[2].toFixed(1)+' GB</span><button class="sw tsw" role="switch" data-c="'+i+'" aria-checked="'+(TS[i]?"true":"false")+'" aria-label="'+c[0]+'"></button></div><b>'+c[0]+'</b><p>'+c[1]+'</p></div>'}).join("")+'</div><div class="acts m"><button class="btn" id="scan">Rescan</button><button class="btn pri" id="clean">Delete selected</button></div>'}
+main.innerHTML=h;main.scrollTop=0;paint();if(p=="Temp cleaner")tot()}
+function tot(){var s=0;TC.forEach(function(c,i){if(TS[i])s+=c[2]});document.getElementById("tot").textContent=s.toFixed(1)+" GB selected"}
+function pend(){var n=0,now=snapshot();Object.keys(now).forEach(function(k){if(now[k]!==snap[k])n++});
+document.getElementById("count").textContent=n?n+(n==1?" change pending":" changes pending"):"No changes pending";document.getElementById("apply").disabled=!n}
+function flip(s){var v=s.getAttribute("aria-checked")!="true";s.setAttribute("aria-checked",v?"true":"false");s.closest(".card").classList.toggle("on",v);
+if(s.classList.contains("tsw")){TS[+s.dataset.c]=v?1:0;tot();return}
+var k=s.dataset.k,i=+s.dataset.i;if(k=="SU")SU[i][2]=v?1:0;else T[k][i][2]=v?1:0;pend()}
+document.addEventListener("click",function(e){
+var cd=e.target.closest(".card");if(cd){var s=cd.querySelector(".sw");if(s)flip(s);return}
+var b=e.target.closest("button");if(!b)return;
+if(b.parentNode==nav){render(b.dataset.p);return}
+if(b.id=="clean"){var st=document.getElementById("status"),pb=document.getElementById("pb"),w=0;b.disabled=true;st.textContent="Deleting...";var iv=setInterval(function(){w+=8;pb.style.width=Math.min(w,100)+"%";if(w>=100){clearInterval(iv);st.textContent="Done. Space freed.";b.disabled=false}},120)}
+if(b.id=="scan"){document.getElementById("status").textContent="Scan complete.";document.getElementById("pb").style.width="0"}
+if(b.id=="rp"){b.textContent="Restore point created";setTimeout(function(){b.textContent="Create restore point"},2000)}
+if(b.id=="apply"){document.getElementById("count").textContent="Changes applied (preview only)";snap=snapshot();b.disabled=true}});
+function poll(){
+if(window.pywebview&&window.pywebview.api&&window.pywebview.api.stats){window.pywebview.api.stats().then(function(r){loaded=true;S=r;paint()}).catch(function(){})}
+else if(!loaded){function j(v,a,lo,hi){return Math.max(lo,Math.min(hi,v+(Math.random()-.5)*a))}
+S.sensor_err=null;S.cpu_temp=j(S.cpu_temp||52,6,35,88);S.gpu_temp=j(S.gpu_temp||47,6,30,85);S.ram_total=31.8;S.ram_pct=j(S.ram_pct||58,4,30,92);S.ram_used=S.ram_total*S.ram_pct/100;S.disk_total=953;S.disk_pct=54;S.disk_used=S.disk_total*.54;S.disk_free=S.disk_total-S.disk_used;S.cpu_name="Processor";S.gpu_name="Graphics";paint()}}
+snap=snapshot();poll();setInterval(poll,2000);
+(function(){var el=document.getElementById('intro'),gone=false,tm;
+function key(e){if(e.code==='Space'||e.key===' '){e.preventDefault();end()}}
+function end(){if(gone)return;gone=true;clearTimeout(tm);document.removeEventListener('keydown',key);el.classList.add('out');setTimeout(function(){el.remove()},1050)}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.remove();return}
+document.addEventListener('keydown',key);el.addEventListener('click',end);tm=setTimeout(end,4300)})();
+render("Overview");
+</script></body></html>
